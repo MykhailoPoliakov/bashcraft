@@ -1,4 +1,9 @@
 
-pub struct Player {
-    
+pub enum ItemType {
+
+}
+
+
+pub struct Item {
+
 }
