@@ -1,10 +1,8 @@
 use super::item::Item;
 use super::cords::{Pos3, Vec3};
-use super::camera::Camera;
 
 
 enum MoveKeys {
-    Shift = 0,
     W     = 1,
     A     = 2,
     S     = 3,
@@ -38,11 +36,9 @@ pub struct Player {
     pub pos: Pos3,
     pub velocity: Vec3,
     pub shift_on: bool,
-    pub cam_view: Camera,
+    pub view_angle: (f32, f32),
     pub items: PlayerItems,
     pub health: u8,
-
-    active_chunks: Vec<(usize, usize)>,
 }
 
 impl Player {
@@ -52,10 +48,9 @@ impl Player {
             pos,
             velocity: Vec3::zero(),
             shift_on: false,
-            cam_view: Camera::new(),
+            view_angle: (0.0, 180.0),
             items: PlayerItems::new(),
             health: 10,
-            active_chunks: Vec::new(),
         }
     }
 
@@ -63,7 +58,9 @@ impl Player {
         
     }
 
-    pub fn get_view() {
-
+    pub fn ch_view_angle() {
+        
     }
+
+
 }

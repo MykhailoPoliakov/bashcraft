@@ -55,3 +55,32 @@ pub struct Pos3 {
     pub z: f32,
 }
 
+impl Pos3 {
+    pub const fn new(x: f32, y: f32, z: f32) -> Self {
+        Self { 
+            x, 
+            y, 
+            z 
+        }
+    }
+}
+
+
+
+#[derive(Copy, Clone)]
+pub struct Cord3 {
+    pub x: i8,
+    pub y: i8,
+    pub z: i8,
+}
+
+impl Cord3 {
+    pub const fn new(x: i8, y: i8, z: i8) -> Self {
+        Self { 
+            x, 
+            y, 
+            z 
+        }
+    }
+}
+

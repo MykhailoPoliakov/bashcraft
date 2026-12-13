@@ -1,21 +1,12 @@
-
+use super::player::Player;
+use super::world::World;
 
 #[derive(Copy, Clone)]
-pub struct Camera {
-    pub x: f32,
-    pub y: f32
-}
+pub struct Camera {}
 
 impl Camera {
-    pub fn new() -> Self {
-        Self {
-            x: 180.0,
-            y:   0.0,
-        }
-    }
 
-
-    pub fn render(visible_chunks: Vec<(usize,usize)>) -> String {
+    pub fn render(player: &Player, world: &World, user_terminal: bool) -> String {
 
 
 
