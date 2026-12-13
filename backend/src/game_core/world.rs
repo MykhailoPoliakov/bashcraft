@@ -2,6 +2,7 @@ use super::item::Item;
 use super::cords::{Pos3, Vec3};
 
 
+#[derive(Copy, Clone)]
 pub enum Dir3 {
     Up,
     Down,
@@ -12,6 +13,7 @@ pub enum Dir3 {
 }
 
 
+#[derive(Copy, Clone)]
 pub enum Block {
     Grass,
     Dirt,
@@ -24,6 +26,7 @@ pub enum Block {
 }
 
 
+#[derive(Copy, Clone)]
 pub struct Plane {
     pos: Pos3,
     dir: Dir3,
@@ -31,15 +34,18 @@ pub struct Plane {
 }
 
 
+#[derive(Clone)]
 pub struct Chunk {
     blocks: [[[Block; 8]; 8]; 64],
-    entities_id: Vec<i32>,
-    players_id: Vec<i32>,
     layout: Vec<Plane>,
 }
 
 impl Chunk {
-    pub fn generate() {
+    pub fn generate(seed: i32) -> Self {
+        Self {
+            blocks: [[[Block::Dirt; 8]; 8]; 64],
+            layout: Vec::new(),
+        }
 
     }
 
@@ -50,6 +56,7 @@ impl Chunk {
 }
 
 
+#[derive(Clone)]
 pub struct World {
     chunks: [[Chunk; 64]; 64],
     ticks: i32,    
@@ -58,7 +65,7 @@ pub struct World {
 impl World {
     fn new() -> Self {
         World {
-            chunks: [[Chunk::generate(); 64]; 64],
+            chunks: [[Chunk::generate(67); 64]; 64],
             ticks: 0,
         }
     }

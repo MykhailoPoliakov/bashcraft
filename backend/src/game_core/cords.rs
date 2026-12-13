@@ -1,5 +1,6 @@
 
 
+#[derive(Copy, Clone)]
 pub struct Vec3 {
     pub x: f32,
     pub y: f32,
@@ -45,6 +46,9 @@ impl Vec3 {
 
 }
 
+
+
+#[derive(Copy, Clone)]
 pub struct Pos3 {
     pub x: f32,
     pub y: f32,
