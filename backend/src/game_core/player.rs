@@ -1,3 +1,6 @@
+use super::item::Item;
+use super::cords::{Pos3, Vec3};
+
 
 enum MoveKeys {
     Shift = 0,
