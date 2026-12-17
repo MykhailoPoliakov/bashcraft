@@ -1,5 +1,5 @@
-use super::player::Player;
-use super::world::World;
+use crate::game_core::player::Player;
+use crate::game_core::world::World;
 
 #[derive(Copy, Clone)]
 pub struct Camera {}
