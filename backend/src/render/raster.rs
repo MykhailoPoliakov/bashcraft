@@ -1,0 +1,71 @@
+
+use crate::render::framebuffer::{Framebuffer,Color};
+
+
+
+#[derive (Copy, Clone)]
+pub struct Point2 {
+    pub x: f32,
+    pub y: f32,
+}
+
+impl Point2 {
+    pub fn new(x: f32, y: f32) -> Self {
+        Self { 
+            x, 
+            y, 
+        }
+    }
+}
+
+pub fn draw_point(fb: &mut Framebuffer, p: Point2, color: Color) {
+    if p.x < 0.0 || p.y < 0.0 || p.x >= fb.width as f32|| p.y >= fb.height as f32 { return; }
+    fb.set_pixel(p.x as usize, p.y as usize, color);
+}
+
+fn edge_side(a:Point2, b: Point2, p: Point2) -> f32 {
+    let ap: Point2 = Point2::new(p.x - a.x, p.y - a.y);
+    let ab_perp: Point2 = Point2::new( b.y - a.y, -(b.x - a.x) );  // vec.y, -vec.x
+
+    let dot = ap.x * ab_perp.x + ap.y * ab_perp.y;
+
+    return dot
+}
+
+fn point_in_triangle(a: Point2, b: Point2, c: Point2, p: Point2) -> bool{
+    let ab: f32 = edge_side(a, b, p);
+    let bc: f32 = edge_side(b, c, p);
+    let ca: f32 = edge_side(c, a, p);
+
+    return ab >= 0.0 && bc >=0.0 && ca >=0.0 || ab <= 0.0 && bc <=0.0 && ca <=0.0 
+}
+
+fn max_f32(a: f32, b: f32) -> f32{
+    if a > b { return a; }
+    else { return b; }
+}
+fn min_f32(a: f32, b: f32) -> f32{
+    if a < b { return a; }
+    else { return b; }
+}
+
+pub fn fill_triangle(a: Point2, b: Point2, c: Point2, fb: &mut Framebuffer, color: Color){
+    
+     let min_x: f32 = max_f32(min_f32(min_f32(a.x, b.x),c.x), 0.0);
+     let min_y: f32 = max_f32(min_f32(min_f32(a.y, b.y), c.y), 0.0);
+     let max_x: f32 = min_f32(max_f32(max_f32(a.x, b.x),c.x), fb.width as f32);
+     let max_y: f32 = min_f32(max_f32(max_f32(a.y, b.y), c.y), fb.height as f32);
+
+     for x_i in min_x as usize..max_x as usize +1{
+        for y_i in min_y as usize..max_y as usize +1{
+            let p: Point2 = Point2 { x: x_i as f32, y: y_i as f32};
+            if !point_in_triangle(a, b, c, p) { continue;}
+            fb.set_pixel(x_i as usize, y_i as usize, color);
+        }
+    }
+}
+
+pub fn fill_side(a: Point2, b: Point2, c: Point2, d: Point2, fb: &mut Framebuffer, color1: Color, color2: Color) {
+    fill_triangle(a, b, c, fb, color1);
+    fill_triangle(b, c, d, fb, color2);
+}
