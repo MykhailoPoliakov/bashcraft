@@ -15,6 +15,7 @@ pub struct Game {
 
     rendered_chunks: Vec<(usize, usize)>, 
     active_players: Vec<u32>,
+    ticks: i32,  
 
 }
 
@@ -27,21 +28,29 @@ impl Game {
 
             rendered_chunks: Vec::new(), 
             active_players: Vec::new(),
-
+            ticks: 0,
         }
     }
 
 
-    pub fn load() {
+    pub fn load(path: String) {
 
     }
 
-    pub fn save() {
+    pub fn save(path: String) {
 
     }
 
-    pub fn run() {
+    pub fn run(path: String) {
+        // if path is empty create empty world there if not enter given world
+
+
         while true {
+
+
+
+
+
             std::thread::sleep(std::time::Duration::from_millis(5));
 
         }

@@ -1,20 +1,20 @@
-use super::item::Item;
+use super::item::{ItemType, ItemSlot };
 use super::cords::{Pos3, Vec3};
 
 
 enum MoveKeys {
-    W     = 1,
-    A     = 2,
-    S     = 3,
-    D     = 4,
+    W = 1,
+    A = 2,
+    S = 3,
+    D = 4,
 }
 
 
 
 #[derive(Copy, Clone)]
 pub struct PlayerItems {
-    pub inventory: [Option<Item>; 12],
-    pub hot_bar: [Option<Item>; 4],
+    pub inventory: [Option<ItemSlot>; 12],
+    pub hot_bar: [Option<ItemSlot>; 4],
     pub hand_index: u8,
 }
 
