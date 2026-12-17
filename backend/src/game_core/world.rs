@@ -1,14 +1,16 @@
-use super::item::Item;
 use super::cords::{Pos3, Vec3};
 use super::chunk::{Chunk};
+use super
 
-
+pub struct ChestItems {
+    pub capacity: [Option<ItemSlot>; 12],
+    pub global_cords: (Cord3, Cord3)
+}
 
 
 #[derive(Clone)]
 pub struct World {
-    chunks: [[Chunk; 64]; 64],
-    ticks: i32,    
+    chunks: [[Chunk; 64]; 64],  
 }
 
 impl World {
@@ -19,7 +21,6 @@ impl World {
 
         World {
             chunks,
-            ticks: 0,
         }
     }
 }

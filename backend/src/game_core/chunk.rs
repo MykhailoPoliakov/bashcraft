@@ -1,4 +1,4 @@
-use super::item::Item;
+use super::item::{BlockType};
 use super::cords::{Pos3, Vec3, Cord3};
 
 #[derive(Copy, Clone)]
@@ -13,20 +13,6 @@ pub enum Dir3 {
 
 
 #[derive(Copy, Clone)]
-pub enum Block {
-    Air,
-    Grass,
-    Dirt,
-    Stone,
-    Wood,
-    Iron,
-    Diamond,
-    Chest([Option<Item>;12]),
-    CraftingTable,
-}
-
-
-#[derive(Copy, Clone)]
 pub struct Plane {
     pos: Pos3,
     dir: Dir3,
@@ -36,7 +22,7 @@ pub struct Plane {
 
 #[derive(Clone)]
 pub struct Chunk {
-    blocks: [[[Block; 8]; 8]; 64],
+    blocks: [[[BlockType; 8]; 8]; 64],
     layout: Vec<Plane>,
 }
 
@@ -46,7 +32,7 @@ impl Chunk {
     pub fn generate(seed: i32) -> Self {
 
         // generate blocks
-        let blocks = [[[Block::Air; 8]; 8]; 64];
+        let blocks = [[[BlockType::Air; 8]; 8]; 64];
 
 
         // generate layout
