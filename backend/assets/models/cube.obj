@@ -1,0 +1,40 @@
+# Unit cube from (0,0,0) to (1,1,1)
+# y is up. Faces list corners counter-clockwise when seen from outside.
+
+# corners (v x y z)
+v 0 0 0
+v 1 0 0
+v 1 1 0
+v 0 1 0
+v 0 0 1
+v 1 0 1
+v 1 1 1
+v 0 1 1
+
+# texture coordinates (vt u v)
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+
+# normals (vn x y z), the direction each face points
+vn 0 0 1
+vn 0 0 -1
+vn 1 0 0
+vn -1 0 0
+vn 0 1 0
+vn 0 -1 0
+
+# faces (f corner/texture/normal), indices start at 1
+# front  (+z)
+f 5/1/1 6/2/1 7/3/1 8/4/1
+# back   (-z)
+f 2/1/2 1/2/2 4/3/2 3/4/2
+# right  (+x)
+f 6/1/3 2/2/3 3/3/3 7/4/3
+# left   (-x)
+f 1/1/4 5/2/4 8/3/4 4/4/4
+# top    (+y)
+f 8/1/5 7/2/5 3/3/5 4/4/5
+# bottom (-y)
+f 1/1/6 2/2/6 6/3/6 5/4/6

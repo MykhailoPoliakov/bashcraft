@@ -18,6 +18,51 @@ impl Point2 {
     }
 }
 
+#[derive(Copy, Clone, Debug)]
+pub struct Ver3 {
+    pub x: f32,
+    pub y: f32,
+    pub z: f32,
+}
+
+impl Ver3 {
+    pub const fn new(x: f32, y: f32, z: f32) -> Self {
+        Self { 
+            x, 
+            y, 
+            z 
+        }
+    }
+
+    pub const fn zero() -> Self {
+        Self::new(0.0, 0.0, 0.0)
+    }
+
+    pub fn add(&mut self, other: &mut Self) -> Self {
+        Self::new(self.x + other.x, self.y + other.y, self.z + other.z)
+    }
+
+    pub fn subtract(&mut self, other: &mut Self) -> Self {
+        Self::new(self.x - other.x, self.y - other.y, self.z - other.z)
+    }
+
+    pub fn scale(&mut self, factor: f32) -> Self {
+        Self::new(self.x * factor, self.y * factor, self.z * factor)
+    }
+
+    pub fn dot(&mut self, other: &Self) -> f32 {
+        self.x * other.x + self.y * other.y + self.z * other.z
+    }
+
+    pub fn cross(&mut self, other: &Self) -> Self {
+        Self::new(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x,
+        )
+    }
+}
+
 pub fn draw_point(fb: &mut Framebuffer, p: Point2, color: Color) {
     if p.x < 0.0 || p.y < 0.0 || p.x >= fb.width as f32|| p.y >= fb.height as f32 { return; }
     fb.set_pixel(p.x as usize, p.y as usize, color);
@@ -67,5 +112,5 @@ pub fn fill_triangle(a: Point2, b: Point2, c: Point2, fb: &mut Framebuffer, colo
 
 pub fn fill_side(a: Point2, b: Point2, c: Point2, d: Point2, fb: &mut Framebuffer, color1: Color, color2: Color) {
     fill_triangle(a, b, c, fb, color1);
-    fill_triangle(b, c, d, fb, color2);
+    fill_triangle(a, c, d, fb, color2);
 }
