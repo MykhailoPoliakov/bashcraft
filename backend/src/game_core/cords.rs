@@ -1,6 +1,18 @@
 
 
 #[derive(Copy, Clone)]
+pub enum Dir3 {
+    Up,
+    Down,
+    Left,
+    Right,
+    Front,
+    Back,
+}
+
+
+
+#[derive(Copy, Clone)]
 pub struct Vec3 {
     pub x: f32,
     pub y: f32,
