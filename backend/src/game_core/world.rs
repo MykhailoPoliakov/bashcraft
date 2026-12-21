@@ -12,7 +12,7 @@ pub struct ChestItems {
 #[derive(Clone)]
 pub struct World {
     chunks: [[Chunk; 64]; 64],
-    layout: Layout
+    layout: Option<Layout>
 }
 
 impl World {
@@ -24,6 +24,7 @@ impl World {
 
         World {
             chunks,
+            layout: None,
         }
     }
 
