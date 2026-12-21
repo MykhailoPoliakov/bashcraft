@@ -75,6 +75,13 @@ impl Pos3 {
             z 
         }
     }
+
+    pub fn to_chcord3(&self) -> ChCord3 {
+        ChCord3 {
+            x: (self.x / 8.0) as usize,
+            y: (self.y / 8.0) as usize,
+        }
+    }
 }
 
 
@@ -94,5 +101,36 @@ impl Cord3 {
             z 
         }
     }
+}
+
+
+
+#[derive(Copy, Clone)]
+pub struct ChCord3 {
+    pub x: usize,
+    pub y: usize,
+}
+
+impl ChCord3 {
+    pub const fn new(x: usize, y: usize) -> Self {
+        Self { 
+            x, 
+            y, 
+        }
+    }
+
+    pub fn get_neighbors(&self, dist: i8) -> Vec<Self> {
+        let mut neighbors_cord: Vec<Self> = Vec::from([*self]);
+
+        for i in -dist..dist {
+            for j in -dist..dist {
+                if i == 0 && j == 0 { continue; }
+                if self.x as i8 - i < 0 || self.y as i8 - j < 0 {continue;}
+                neighbors_cord.push(Self::new(self.x - i as usize, self.y - j as usize));
+            }
+        }
+
+        neighbors_cord
+    } 
 }
 
