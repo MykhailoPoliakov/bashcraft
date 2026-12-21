@@ -1,29 +1,12 @@
 use super::item::{BlockType};
 use super::cords::{Pos3, Vec3, Cord3};
 
-#[derive(Copy, Clone)]
-pub enum Dir3 {
-    Up,
-    Down,
-    Left,
-    Right,
-    Front,
-    Back,
-}
 
-
-#[derive(Copy, Clone)]
-pub struct Plane {
-    pos: Pos3,
-    dir: Dir3,
-    block_type: u8,
-}
 
 
 #[derive(Clone)]
 pub struct Chunk {
     blocks: [[[BlockType; 8]; 8]; 64],
-    layout: Vec<Plane>,
 }
 
 impl Chunk {
@@ -34,30 +17,29 @@ impl Chunk {
         // generate blocks
         let blocks = [[[BlockType::Air; 8]; 8]; 64];
 
-
-        // generate layout
-        let layout: Vec<Plane> = Vec::new();
-
-        let mut chunk = Self {
+        let chunk = Self {
             blocks,
-            layout,
         };
-
-        chunk.add_block(1, Cord3::new(0,0,0));
-
-
-
 
         chunk
 
     }
 
-    pub fn add_block(&mut self, block_ind: u8, cord: Cord3) {
-
-    }
-
-    pub fn del_block(&mut self, cord: Cord3) {
-
+    fn generate_layout(&mut self) {
+        for chunk_slice in &self.blocks {
+            for block_line in chunk_slice {
+                for block in block_line {
+                    match block {
+                        BlockType::Air => {
+                            
+                        }
+                        _ => {
+                    
+                        }
+                    }
+                }
+            }
+        } 
     }
 
 }
