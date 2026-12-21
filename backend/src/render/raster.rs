@@ -110,9 +110,9 @@ pub fn fill_triangle(a: Point2, b: Point2, c: Point2, fb: &mut Framebuffer, colo
     }
 }
 
-pub fn fill_side(a: Point2, b: Point2, c: Point2, d: Point2, fb: &mut Framebuffer, color1: Color, color2: Color) {
-    fill_triangle(a, b, c, fb, color1);
-    fill_triangle(a, c, d, fb, color2);
+pub fn fill_side(a: Point2, b: Point2, c: Point2, d: Point2, fb: &mut Framebuffer, color: Color) {
+    fill_triangle(a, b, c, fb, color);
+    fill_triangle(a, c, d, fb, color);
 }
 
 
@@ -121,7 +121,7 @@ fn point_on_outline(a: Point2, b: Point2, p: Point2) -> bool {
     let dy: f32 = b.y - a.y;
     let length: f32 = (dx * dx + dy * dy).sqrt();
 
-    return edge_side(a, b, p).abs() <= 0.5 * length
+    return edge_side(a, b, p).abs() <= 0.5 * length 
 }
 
 pub fn draw_outline(a: Point2, b: Point2, fb: &mut Framebuffer, color: Color){
