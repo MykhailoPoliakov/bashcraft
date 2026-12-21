@@ -1,7 +1,10 @@
 use super::cords::{Cord3};
 use super::chunk::{Chunk};
-use super::item::ItemSlot;
-use super::layout::{Layout};
+
+
+// to compile the backend folder, without errrors:
+use crate::game_core::cords::Cord3;
+use crate::game_core::item::ItemSlot;
 
 pub struct ChestItems {
     pub capacity: [Option<ItemSlot>; 12],

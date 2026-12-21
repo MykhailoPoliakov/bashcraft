@@ -8,8 +8,9 @@ fn main() {
 
     let a: Point2 = Point2{ x: 0.2 * fb.width as f32, y: 0.2 * fb.height as f32};
     let b: Point2 = Point2{ x: 0.8 * fb.width as f32, y: 0.2 * fb.height as f32};
-    let c: Point2 = Point2{ x: 0.2 * fb.width as f32, y: 0.8 * fb.height as f32};
-    let d: Point2 = Point2{ x: 0.8 * fb.width as f32, y: 0.8 * fb.height as f32};
+    let c: Point2 = Point2{ x: 0.8 * fb.width as f32, y: 0.8 * fb.height as f32};
+    let d: Point2 = Point2{ x: 0.2 * fb.width as f32, y: 0.8 * fb.height as f32};
+    
     
 
     
