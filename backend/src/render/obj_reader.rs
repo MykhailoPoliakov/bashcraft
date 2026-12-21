@@ -2,9 +2,11 @@ use std::{fs::read_to_string, ops::Add};
 use crate::render::raster::Ver3;
 
 
+#[derive(Clone)]
 pub struct Mesh {
     pub vertices: Vec<Ver3>,        // from the "v" lines
     pub faces: Vec<[usize; 4]>,     // from the "f" lines
+    pub texture_id: Vec<u8>,
 }
 
 pub fn read_obj(path: &str) -> Mesh {
@@ -12,6 +14,7 @@ pub fn read_obj(path: &str) -> Mesh {
     Mesh {
         vertices: read_vertices(&text),
         faces: read_faces(&text),
+        texture_id: Vec::new(),
     }
 
 }

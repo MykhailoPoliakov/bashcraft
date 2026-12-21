@@ -1,8 +1,6 @@
-use backend::game_core::{Game};
+use backend::render::camera::Camera;
 
 pub fn main() {
-    print!("hello world");
-    let mut game: Game = Game::new();
-    
-
+    let mut camera: Camera = Camera::new();
+    camera.render();
 }

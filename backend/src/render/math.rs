@@ -1,7 +1,15 @@
 use crate::render::raster::{Point2, Ver3};
 
 #[derive(Copy, Clone, Debug)]
-pub struct Ver4 { pub x: f32, pub y: f32, pub z: f32, pub w: f32 }
+pub struct Ver4 { 
+    pub x: f32, 
+    pub y: f32, 
+    pub z: f32, 
+    pub w: f32 
+}
+
+
+
 
 // m[row][col]
 #[derive(Copy, Clone, Debug)]
@@ -108,18 +116,5 @@ impl Mat4 {
         }
         Ver4 { x: out[0], y: out[1], z: out[2], w: out[3] }
     }
-}
-
-// 8 divide by w.
-pub fn project(p: Ver4) -> Option<Point2> {
-    if p.w < 0.1 { return None; }
-    Some(Point2::new(p.x / p.w, p.y / p.w))
-}
-
-// 8 the screen matrix
-pub fn to_screen(p: Point2, width: usize, height: usize) -> Point2 {
-    let x = (p.x + 1.0) / 2.0 * width as f32;
-    let y = (1.0 - p.y) / 2.0 * height as f32;
-    Point2::new(x, y)
 }
 
