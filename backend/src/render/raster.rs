@@ -101,7 +101,7 @@ pub fn fill_triangle(a: Point2, b: Point2, c: Point2, fb: &mut Framebuffer, colo
      let max_x: f32 = min_f32(max_f32(max_f32(a.x, b.x),c.x), fb.width as f32);
      let max_y: f32 = min_f32(max_f32(max_f32(a.y, b.y), c.y), fb.height as f32);
 
-     for x_i in min_x as usize..max_x as usize +1{
+    for x_i in min_x as usize..max_x as usize +1{
         for y_i in min_y as usize..max_y as usize +1{
             let p: Point2 = Point2 { x: x_i as f32, y: y_i as f32};
             if !point_in_triangle(a, b, c, p) { continue;}
@@ -113,4 +113,30 @@ pub fn fill_triangle(a: Point2, b: Point2, c: Point2, fb: &mut Framebuffer, colo
 pub fn fill_side(a: Point2, b: Point2, c: Point2, d: Point2, fb: &mut Framebuffer, color1: Color, color2: Color) {
     fill_triangle(a, b, c, fb, color1);
     fill_triangle(a, c, d, fb, color2);
+}
+
+
+fn point_on_outline(a: Point2, b: Point2, p: Point2) -> bool {
+    let dx: f32 = b.x - a.x;
+    let dy: f32 = b.y - a.y;
+    let length: f32 = (dx * dx + dy * dy).sqrt();
+
+    return edge_side(a, b, p).abs() <= 0.5 * length
+}
+
+pub fn draw_outline(a: Point2, b: Point2, fb: &mut Framebuffer, color: Color){
+    let min_x: f32 = max_f32(min_f32(a.x, b.x), 0.0);
+    let min_y: f32 = max_f32(min_f32(a.y, b.y), 0.0);
+    let max_x: f32 = min_f32(max_f32(a.x, b.x), fb.width as f32);
+    let max_y: f32 = min_f32(max_f32(a.y, b.y), fb.height as f32);
+
+    if max_x < 0.0 || max_y < 0.0 { return; }
+
+    for x_i in min_x as usize..max_x as usize +1{
+        for y_i in min_y as usize..max_y as usize +1{
+            let p: Point2 = Point2 { x: x_i as f32 + 0.5, y: y_i as f32 + 0.5};
+            if !point_on_outline(a, b, p) { continue;}
+            fb.set_pixel(x_i, y_i, color);
+        }
+    }
 }

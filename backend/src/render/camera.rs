@@ -3,7 +3,7 @@ use crate::game_core::layout::Layout;
 use super::framebuffer::{Framebuffer, Color};
 use super::obj_reader::Mesh;
 use super::math::{Mat4, Ver4};
-use super::raster::{Point2, draw_point, Ver3};
+use super::raster::{Point2, draw_point, draw_outline, Ver3};
 use super::presenter::{present};
 use std::io::Write; 
 
@@ -70,6 +70,19 @@ impl Camera {
         let proj = Mat4::projection(70f32.to_radians(), fb.width, fb.height, 0.1, 100.0);
         let full = model.mul(&proj);
 
+
+        for f in &self.mesh.faces {
+            for i in 0..4 {
+                let v1 = self.mesh.vertices[f[i]];
+                let v2 = self.mesh.vertices[f[(i + 1) % 4]];
+                
+                if let Some(p1) = project(full.apply(v1)) && let Some(p2) = project(full.apply(v2)) {
+                    let a = to_screen(p1, fb.width, fb.height);
+                    let b = to_screen(p2, fb.width, fb.height);
+                    draw_outline(a, b, &mut fb,  Color::new(0, 222, 188));
+                }   
+            }
+        }
         for v in &self.mesh.vertices {
             if let Some(p) = project(full.apply(*v)) {
                 let s = to_screen(p, fb.width, fb.height);
