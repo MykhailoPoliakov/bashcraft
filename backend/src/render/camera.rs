@@ -1,3 +1,4 @@
+use crate::game_core::cords::{Pos3, ChCord3};
 use crate::game_core::player::Player;
 use crate::game_core::layout::Layout;
 use crate::render::raster::fill_side;
@@ -60,9 +61,12 @@ impl Camera {
 
 
     pub fn create_mesh(&mut self, player: &Player, layout: &Layout) {
-
-
-
+        let chunk_cords: Vec<ChCord3> = player.pos.to_chcord3().get_neighbors(2);
+        for chunk_cord in chunk_cords {
+            for &plane in &layout.layouts[chunk_cord.x][chunk_cord.y] {
+                
+            }
+        }
 
     }
 
@@ -139,4 +143,5 @@ impl Camera {
         }
 //--------------------------------------
     }
+
 }
