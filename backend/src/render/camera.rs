@@ -65,7 +65,7 @@ impl Camera {
 
     pub fn render(&mut self) {
 
-        let mut fb = Framebuffer::new(80, 40);
+        let mut fb = Framebuffer::new(80, 45);
 
         let model = Mat4::translate(-0.5, -0.5, -0.5)        // 1. centre the cube
             .mul(&Mat4::rotate_y(0.6))  
