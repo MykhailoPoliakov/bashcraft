@@ -19,7 +19,7 @@ fn main() {
     // fill_triangle(a, b, c,&mut fb, Color{r: 0, g: 100, b: 255});
     // fill_triangle(b, c, d,&mut fb, Color{r: 0, g: 255, b: 100});
 
-    fill_side(a, b, c, d, &mut fb, Color{r: 0, g: 255, b: 100}, Color{r: 0, g: 100, b: 255});
+    fill_side(a, b, c, d, &mut fb, Color{r: 0, g: 255, b: 100});
     
     draw_point(&mut fb, a, Color{r: 255, g: 100, b: 200});
     draw_point(&mut fb, b, Color{r: 255, g: 100, b: 200});
